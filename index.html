@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Tier list de Friv</title>
+<meta name="claude:search" content="Tier list interactiva de los juegos clásicos de Friv, estilo TierMaker. Trae los 264 juegos del menú viejo con su ícono; se buscan, se arrastran a filas S, A, B, C, D y F, se renombran filas, se agregan juegos y se descarga la imagen. Fondo morado con íconos de marco plateado, como el menú de Friv.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#560089;--deep:#38005c;--card:#45006f;--ink:#fff;--soft:#d9c2ee;--y:#ffd21f;--t:68px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:700 16px/1.45 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:auto;padding:22px 16px 40px}
+h1,h2{font-family:"Lilita One",Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05}
+h1{font-size:clamp(34px,6vw,50px);color:var(--y)}
+button,.f{font:inherit;min-height:44px;border:0;border-radius:12px;padding:0 15px;background:var(--deep);color:var(--ink);cursor:pointer}
+input[type=text],input[type=search]{font:inherit;min-height:44px;border:2px solid #7d2fb0;border-radius:12px;padding:0 12px;background:var(--deep);color:var(--ink)}
+input::placeholder{color:var(--soft);opacity:1}
+button:focus-visible,input:focus-visible,.f:focus-within{outline:3px solid var(--y);outline-offset:2px}
+button.p,button[aria-pressed=true]{background:var(--y);color:#2c0047}button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
+@media(max-width:600px){:root{--t:56px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<style>
+header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:16px}
+header p{margin:6px 0 0;max-width:58ch}.bar{display:flex;flex-wrap:wrap;gap:8px}
+</style>
+<header><div><h1>Tier list de Friv</h1><p>Arrastra cada juego a su fila. También puedes tocar un juego y después tocar la fila.</p></div>
+<div class="bar"><button id="undo">Deshacer</button><button id="reset">Reiniciar</button><button id="demo">Ver la de Claude</button><button id="save" class="p">Descargar imagen</button></div></header>
+<style>
+#board{background:var(--card);border-radius:18px;overflow:hidden}
+.r{display:grid;grid-template-columns:clamp(64px,11vw,112px) minmax(0,1fr) 44px;border-bottom:4px solid var(--bg)}.r:last-child{border:0}
+.lc{display:grid;color:#2c0047}
+.l{border:0;width:100%;background:none;color:inherit;text-align:center;font:400 clamp(20px,3.4vw,34px)/1.1 "Lilita One",Nunito,sans-serif;resize:none;padding:6px;align-self:center;overflow:hidden;field-sizing:content}
+.z{display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:8px;min-height:calc(var(--t) + 26px)}
+.z.on{background:#6d18a3;box-shadow:inset 0 0 0 3px var(--y)}
+.c{display:grid;align-content:center}.c button{background:none;padding:0;min-height:36px}
+.i{width:calc(var(--t) + 8px);padding:0;background:none;border-radius:12px;cursor:grab;text-align:center;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;min-height:0;display:flex;flex-direction:column;align-items:center}
+.i b,#g{display:block;width:var(--t);height:var(--t);border:4px solid;border-color:#fff #b9bad6 #a9abca #f4f4fb;border-radius:12px;background-size:cover;background-color:#fff;box-shadow:3px 4px 0 #0004}
+.i span{font-size:13px;line-height:1.1;padding:5px 0 2px;width:100%;overflow-wrap:break-word;hyphens:auto}
+.i.sel b{outline:4px solid var(--y)}.i.drag{opacity:.3}
+#g{position:fixed;z-index:9;pointer-events:none;rotate:-5deg}
+</style>
+<section id="board" aria-label="Tablero"></section>
+<style>
+#tray{background:var(--card);border-radius:18px;margin-top:14px}
+.th{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px 4px}.th h2{font-size:22px;margin-right:auto}.th input{flex:0 1 210px}
+#pool{max-height:75vh;overflow-y:auto}
+@media(max-width:600px){#pool{max-height:60vh}.th input{flex:1 1 100%}}
+#add{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;background:var(--card);border-radius:18px;padding:12px;align-items:center}#nm{flex:1 1 190px}
+.f{display:inline-flex;align-items:center}.f input{position:absolute;opacity:0;width:1px;height:1px}
+#msg{min-height:1.5em;margin:10px 0 0}footer{color:var(--soft);font-size:14px;margin-top:8px;max-width:75ch}
+</style>
+<section id="tray"><div class="th"><h2>Sin rankear <span id="n"></span></h2><input type="search" id="q" placeholder="Buscar juego" aria-label="Buscar juego"><button id="c1">Clásicos</button><button id="c2">Todo el menú</button><button id="row">Agregar fila</button></div><div id="pool" class="z" data-z="-1"></div></section>
+<form id="add"><input type="text" id="nm" maxlength="34" placeholder="¿Falta un juego? Escríbelo aquí" aria-label="Nombre del juego nuevo"><label class="f"><input type="file" id="fl" accept="image/*"><span id="fn">Elegir foto</span></label><button class="p">Agregar juego</button></form>
+<p id="msg" role="status"></p>
+<footer>Hecho por fans, sin relación con Friv. Nombres e íconos del menú viejo que sigue en frivclassic.com. "Clásicos" es una selección de Claude.</footer>
+</main>
+<script src="sprite.js"></script>
+<script>
+{
+// Un renglón por fila del menú viejo, 22 juegos cada uno, en el orden del sprite.
+const NAMES=`The Milk Quest|Jelly Dad Hero|Raft Wars|Raft Wars 2|Eco Ego|Farafalla|3 Pandas|Super Playboy|Stealth Prowler|Natural Selection|Grainaytor|My Big Friend|Need Brain|Laser Cannon|Escape Friends|Chasm|Truck Loader|Raccoon Racing|Adam and Eve|Adam and Eve 2|Adam and Eve 3|Sweet Drmzzz
+Shape Shifter|Shape Shifter 2|Vampire Skills|Dump Escape|Headless Zombie|Headless Zombie 2|3 Pandas Night|3 Pandas in Brazil|3 Pandas in Japan|Cinderella Dress Up|Alien Thief|Pirates Vs Undead|Up in the Sky|Cat Around the World|Anika's Odyssey|Rabbit Rustler|Portal Quest|Dora's Magical Garden|Mini Putt 3|Cinderella Make Up|Command and Defend|Mushroomer
+Final Ninja Zero|Sleep Spot|Gang Blast|Monster Truck Destroyer|First Day at School|Mechanics|Celebrity Hunt|Empires of Arkeia|Cabbage Maniac|Movie Star|Strike Force Kitty|Strike Force Kitty 2|Zoo Keeper|Sketch Quest|Stevedore|Strike Force Kitty Last Stand|Rolypoly Blaster|Vampire Physics|Liquid Measure|Gummo|Min Hero|Tarzan Ball
+Neil the Nail|Amigo Pancho|Nelly|Sleep Walk|Baseball|Level Editor|Inspector Blindson|Papa Louie: When Pizzas Attack|Mad Burger|Mad Burger Wild West|Catopult|Twee|Defend Your Nuts|Shooter Piggy|Red and Green|Harry the Hamster|Harry the Hamster 2|The Cobblebot Caper|Tower Blaster|Square Hero Origins|Numbskull|Petz Fashion
+Frost Bite|Head Case|Dino Shift|Teacher Class Trip|Mega Miner|Snow Drift|Dirk Valentine|Monkey Fu|Papa's Pizzeria|Papa's Burgeria|Papa's Taco Mia|Papa's Freezeria|Camera Chaos|Fashion Designer New York|Angelico|Farm Bee|Dynaboy|Double Panda|Frozen Islands|Love Tester Deluxe|Jack Frost|Test Subject Blue
+Where's My Blankie?|Twin Shot|Twin Shot 2|Square Meal|Intrusion|Scary Scavenger Hunt|Scary Scavenger Hunt 2|Barbie Burgers|Scary Lily Makeover|License for Mayhem|Absorbed|Big Head Football|Hard Hat Hustle|Dead Tree Defender|Resort Empire|Parking Mania|Zuma|Haunt the House|Battle Masters|Age of War|Selena's Date Rush|Kick Buttowski
+Sky Serpents|Radioactive Teddybear Zombies|Comic Book Cody|Lemon Break|Tasty Planet: Dino Time|Fish Tales Deluxe|Cactus McCoy|Rogue Soul|Fashion Designer World Tour|Top Nails|Hall of the Wild|Hall of the Wild 2|Imagine Artist|Nail Color Workshop|Watersons|Checkpoint|Monster High Rock Band|Gotham City Rush|Thunderax 9k|Sara's Red Velvet Cake|Sara's Sugar Cookies|Mad Arrow
+Snow Tale|Sky Wire|Give Up Robot|Bad Ice Cream|Bad Ice Cream 2|Bad Ice Cream 3|Pin Up Facial Beauty|Power Pamplona|I Wanna Win|Pac-Xon|Pac-Xon Deluxe|Hollywood Beauty Secrets|Me and My Donkey|Rocky Rider|Wedding Lily|Super Mario Flash|Ultimate Flash Sonic|Free Gear|Toxic|Flip Side|Rubble Trouble New York|Parasite
+Basket Balls|Sky Wire 2|Noitcelfer|Blast the Bones|Ragdoll Achievement|Steel Dangers|My Undead Neighbors|In the Dog House|Ninja Painter|Ninja Painter 2|IQ Ball|Portal: The Flash Version|Diesel and Death|Electric Man|Frozen Candy|Baby Care Jack|Choo Choons|Island Clash|Awesome Run|Pocket Fighter Nova|Sara's Super Spa|Football Kicks
+Sami's Pet Care|Jelly Go|Cruiser|Home Sheep Home|Home Sheep Home 2|Miragine War|My Rollercoaster|Factory Balls|Yumsters|Icycle|Ruthless Pandas|Color World|Hot Dog Bush|Cubob|Moto X3M|Moto X3M Winter|Moto X3M Pool Party|Moto X3M Spooky Land|Bloxorz|Red Ball|Red Ball Hero|Shatter Bot
+Dino Basketball|The Right Mix|Big Battle Tanks|Time Killer|Zombotron|Zombotron 2|Zombotron 2 Time Machine|Paint World|Catch the Candy|Pipe Riders|Mini Scientist|Pet Grooming Studio|Sand Castle|Happy Stacking|Pipe to Pipe|Pipe to Pipe Master|Gift Rush|Snoring|Frizzle Fraz Deluxe|Bury the Bones|Snail Bob|Bob the Robber
+Working Stiffs|Jim Loves Mary|Jim Loves Mary 2|Cannon Basketball|Double Edged|Penguin Diner|Penguin Diner 2|Cover Orange|Stunt Master|Fireboy and Watergirl: Forest|Fireboy and Watergirl: Light|Fireboy and Watergirl: Ice|Fireboy and Watergirl: Crystal|Shape Switcher|Photo King|Murder|Murder Mafia|Find the Candy|Wheely|Wheely 2|Fancy Pants Adventure|Fancy Pants Adventure 2`;
+// Ranking de ejemplo; estos juegos y los de MORE forman el filtro Clásicos.
+const MINE=[
+"Fireboy and Watergirl: Forest|Bad Ice Cream|Papa's Pizzeria|Raft Wars|Age of War|Bloxorz",
+"Bad Ice Cream 2|Fancy Pants Adventure|Electric Man|Papa's Freezeria|Bob the Robber|Home Sheep Home|Moto X3M|Fireboy and Watergirl: Ice|Snail Bob|Papa's Burgeria",
+"Raft Wars 2|3 Pandas|Penguin Diner|Factory Balls|Zombotron|Super Mario Flash|Haunt the House|Red Ball|Wheely|Zuma|Twin Shot|Scary Scavenger Hunt",
+"Adam and Eve|Power Pamplona|Pac-Xon|Truck Loader|Hot Dog Bush|Portal: The Flash Version|Icycle|Murder|Cover Orange|Cactus McCoy",
+"My Rollercoaster|Kick Buttowski|Working Stiffs|Mini Putt 3|Tower Blaster|Barbie Burgers",
+"Love Tester Deluxe|Snoring|Top Nails"].map(s=>s.split('|'));
+const MORE="Bad Ice Cream 3|Papa's Taco Mia|Papa Louie: When Pizzas Attack|Fireboy and Watergirl: Light|Fireboy and Watergirl: Crystal|Fancy Pants Adventure 2|Home Sheep Home 2|Penguin Diner 2|Twin Shot 2|Zombotron 2|Wheely 2|3 Pandas Night|3 Pandas in Brazil|3 Pandas in Japan|Scary Scavenger Hunt 2|Pac-Xon Deluxe|Ultimate Flash Sonic|Amigo Pancho|Jim Loves Mary|Jim Loves Mary 2|Vampire Physics|Final Ninja Zero|Give Up Robot|Intrusion|Rogue Soul|Tasty Planet: Dino Time|Strike Force Kitty|Headless Zombie|Defend Your Nuts|Mad Burger|Sky Wire|Sky Wire 2|Toxic|Basket Balls|Cannon Basketball|Moto X3M Winter|Moto X3M Pool Party|Mega Miner|Anika's Odyssey|Ragdoll Achievement|Comic Book Cody|Catch the Candy|Parking Mania|Murder Mafia|Test Subject Blue|Dirk Valentine|Rubble Trouble New York|Hall of the Wild|Harry the Hamster|Football Kicks".split('|');
+const top=new Set([...MINE.flat(),...MORE]);
+const D=NAMES.split('\n').flatMap((l,y)=>l.split('|').map((n,x)=>({id:'g'+(y*22+x),n,x,y,k:top.has(n)})));
+const idOf=n=>D.find(d=>d.n===n)?.id;
+const $=i=>document.getElementById(i),K='friv-tier-1',COL=['#ff5a67','#ff9a4d','#ffd23f','#8edb7f','#7cc4f5','#c7a2f0'],ROWS=['S','A','B','C','D','F'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const css=document.createElement('style');css.textContent=`.sp{background-image:url(${window.SPRITE});background-size:2200% 1200%!important}`;document.head.append(css);
+const fresh=()=>({rows:ROWS.map((l,i)=>({l,c:COL[i],x:[]})),all:false,own:[]});
+let st=fresh(),hist=[],sel=null;
+try{const s=JSON.parse(localStorage.getItem(K));if(s&&Array.isArray(s.rows))st=s}catch(e){}
+const all=()=>[...st.own,...D],get=id=>all().find(d=>d.id===id);
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g,'');
+const pool=()=>{const p=new Set(st.rows.flatMap(r=>r.x)),q=plain($('q').value);return all().filter(d=>!p.has(d.id)&&(q?plain(d.n).includes(q):d.s||d.k||st.all))};
+const face=d=>d.s?`class="own" style="background-image:url(${esc(d.s)})"`:`class="sp" style="background-position:${d.x/21*100}% ${d.y/11*100}%"`;
+const tile=d=>`<button type="button" class="i${sel===d.id?' sel':''}" data-id="${esc(d.id)}"><b ${face(d)}></b><span>${esc(d.n)}</span></button>`;
+const say=t=>$('msg').textContent=t;
+const mark=()=>{hist.push(JSON.stringify(st));if(hist.length>60)hist.shift()};
+function draw(){
+  $('board').innerHTML=st.rows.map((r,i)=>`<div class="r"><div class="lc" style="background:${esc(r.c)}"><textarea class="l" id="l${i}" rows="1" maxlength="24" aria-label="Nombre de la fila ${i+1}">${esc(r.l)}</textarea></div><div class="z" data-z="${i}">${r.x.map(get).filter(Boolean).map(tile).join('')}</div><div class="c"><button data-up="${i}" aria-label="Subir fila" ${i?'':'disabled'}>▲</button><button data-del="${i}" aria-label="Quitar fila">✕</button><button data-dn="${i}" aria-label="Bajar fila" ${i<st.rows.length-1?'':'disabled'}>▼</button></div></div>`).join('');
+  drawPool();$('undo').disabled=!hist.length;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}
+}
+function drawPool(){const y=$('pool').scrollTop,p=pool();$('pool').innerHTML=p.map(tile).join('')||'<p>No queda ninguno aquí.</p>';$('pool').scrollTop=y;$('n').textContent=`(${p.length})`;$('c1').setAttribute('aria-pressed',!st.all);$('c2').setAttribute('aria-pressed',st.all)}
+function move(id,z,before){mark();st.rows.forEach(r=>r.x=r.x.filter(k=>k!==id));
+  if(z>=0){const x=st.rows[z].x,i=before?x.indexOf(before):-1;i<0?x.push(id):x.splice(i,0,id)}sel=null;draw()}
+let d=null,skip=false;
+const at=(x,y)=>{const z=document.elementFromPoint(x,y)?.closest('.z');if(!z)return null;let b=null;
+  for(const t of z.querySelectorAll('.i')){const q=t.getBoundingClientRect();if(t.dataset.id!==d.id&&y<q.bottom&&x<q.left+q.width/2){b=t.dataset.id;break}}return{z,b}};
+const off=()=>document.querySelectorAll('.z.on').forEach(e=>e.classList.remove('on'));
+const lift=()=>{d.live=true;d.el.classList.add('drag');d.g=d.el.querySelector('b').cloneNode();d.g.id='g';document.body.append(d.g);go(d.x,d.y);auto()};
+const go=(x,y)=>{const s=d.g.offsetWidth/2;d.g.style.left=x-s+'px';d.g.style.top=y-s+'px';off();at(x,y)?.z.classList.add('on')};
+// Mientras se arrastra cerca del borde, la página sigue bajando o subiendo sola.
+const auto=()=>{if(!d?.live)return;const m=90,y=d.y,v=y<m?y-m:y>innerHeight-m?y-innerHeight+m:0;if(v){scrollBy(0,v/4);go(d.x,d.y)}requestAnimationFrame(auto)};
+const end=ok=>{if(!d)return;clearTimeout(d.t);const c=d;if(c.live){const h=ok&&at(c.x,c.y);c.g.remove();off();c.el.classList.remove('drag');skip=true;setTimeout(()=>skip=false,60);d=null;if(h)move(c.id,+h.z.dataset.z,h.b)}d=null};
+addEventListener('pointerdown',e=>{const el=e.target.closest?.('.i');if(!el||e.button)return;d={el,id:el.dataset.id,x:e.clientX,y:e.clientY,ox:e.clientX,oy:e.clientY,m:e.pointerType==='mouse'};if(!d.m)d.t=setTimeout(()=>d&&lift(),230)});
+addEventListener('pointermove',e=>{if(!d)return;d.x=e.clientX;d.y=e.clientY;const far=Math.hypot(d.x-d.ox,d.y-d.oy)>6;if(d.live)go(d.x,d.y);else if(far)d.m?lift():end(false)});
+addEventListener('pointerup',()=>end(true));addEventListener('pointercancel',()=>end(false));
+addEventListener('touchmove',e=>{if(d?.live)e.preventDefault()},{passive:false});
+addEventListener('contextmenu',e=>{if(e.target.closest?.('.i'))e.preventDefault()});
+addEventListener('click',e=>{if(skip)return;const t=e.target,i=t.closest('.i'),z=t.closest('.z'),b=t.closest('button');
+  if(i){const id=i.dataset.id;if(sel&&sel!==id&&z.dataset.z!=='-1')return move(sel,+z.dataset.z,id);sel=sel===id?null:id;say(sel?`${get(id).n}: ahora toca la fila donde va.`:'');return draw()}
+  if(z&&sel){say('');return move(sel,+z.dataset.z)}
+  if(!b)return;const{up,dn,del}=b.dataset;
+  if(up||dn){mark();const a=+(up??dn),c=up?a-1:a+1;[st.rows[a],st.rows[c]]=[st.rows[c],st.rows[a]];draw()}
+  else if(del){mark();st.rows.splice(+del,1);say('Fila quitada. Sus juegos volvieron abajo.');draw()}});
+$('board').addEventListener('change',e=>{if(e.target.className==='l'){mark();st.rows[+e.target.id.slice(1)].l=e.target.value.trim();draw()}});
+$('undo').onclick=()=>{if(hist.length){st=JSON.parse(hist.pop());sel=null;say('');draw()}};
+$('reset').onclick=()=>{mark();st={...fresh(),own:st.own,all:st.all};sel=null;say('Tablero en blanco. Si fue sin querer, usa Deshacer.');draw()};
+$('demo').onclick=()=>{mark();const f=fresh();f.rows.forEach((r,i)=>r.x=MINE[i].map(idOf).filter(Boolean));st={...f,own:st.own,all:st.all};sel=null;say('Esta es la de Claude. Muévele lo que quieras, o usa Deshacer para volver a la tuya.');draw()};
+$('c1').onclick=()=>{st.all=false;draw()};$('c2').onclick=()=>{st.all=true;draw()};
+$('q').oninput=()=>{$('pool').scrollTop=0;drawPool()};
+$('row').onclick=()=>{mark();st.rows.push({l:'Nueva',c:COL[st.rows.length%COL.length],x:[]});draw()};
+$('fl').onchange=()=>$('fn').textContent=$('fl').files[0]?'Foto lista':'Elegir foto';
+const pic=s=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=s});
+$('add').onsubmit=async e=>{e.preventDefault();const n=$('nm').value.trim();if(!n)return say('Pon el nombre del juego primero.');
+  const c=document.createElement('canvas');c.width=c.height=160;const x=c.getContext('2d');
+  try{const f=$('fl').files[0];if(f){const u=URL.createObjectURL(f),i=await pic(u),m=Math.min(i.naturalWidth,i.naturalHeight);x.drawImage(i,(i.naturalWidth-m)/2,(i.naturalHeight-m)/2,m,m,0,0,160,160);URL.revokeObjectURL(u)}
+    else{x.fillStyle=COL[n.length%COL.length];x.fillRect(0,0,160,160);x.fillStyle='#2c0047';x.textAlign='center';x.textBaseline='middle';x.font='90px "Lilita One",sans-serif';x.fillText(n[0].toUpperCase(),80,86)}
+    mark();st.own.unshift({id:'own'+Date.now(),n,s:c.toDataURL('image/jpeg',.85)});$('add').reset();$('fn').textContent='Elegir foto';say(`${n} ya está en Sin rankear.`);draw()}catch(_){say('No pude leer esa foto. Prueba con un JPG o PNG.')}};
+const wrap=(x,t,w)=>{const o=[];let l='';for(const p of t.split(/\s+/)){if(l&&x.measureText(l+' '+p).width>w){o.push(l);l=p}else l=l?l+' '+p:p}o.push(l);return o};
+async function render(){
+  await document.fonts.ready;const T=112,G=18,L=170,N=9,W=L+N*(T+G)+G,H=T+58,sp=await pic(window.SPRITE),im={};
+  await Promise.all(st.own.map(async o=>{try{im[o.id]=await pic(o.s)}catch(e){}}));
+  const rh=r=>Math.max(1,Math.ceil(r.x.length/N))*(H+6)+G,c=document.createElement('canvas');c.width=W;c.height=110+st.rows.reduce((a,r)=>a+rh(r)+6,0);
+  const x=c.getContext('2d');x.fillStyle='#560089';x.fillRect(0,0,W,c.height);x.fillStyle='#ffd21f';x.font='58px "Lilita One",sans-serif';x.textBaseline='middle';x.fillText('Tier list de Friv',24,58);
+  let y=110;for(const r of st.rows){const h=rh(r);x.fillStyle='#45006f';x.fillRect(0,y,W,h);x.fillStyle=r.c;x.fillRect(0,y,L,h);x.fillStyle='#2c0047';x.textAlign='center';const big=r.l.length<4;x.font=`${big?84:32}px "Lilita One",sans-serif`;const w=wrap(x,r.l,L-16);w.forEach((t,i)=>x.fillText(t,L/2,y+h/2+(i-(w.length-1)/2)*36));
+    r.x.map(get).filter(Boolean).forEach((q,i)=>{const a=L+G+(i%N)*(T+G),b=y+G+Math.floor(i/N)*(H+6);x.fillStyle='#e6e6f3';x.beginPath();x.roundRect(a,b,T,T,18);x.fill();x.save();x.beginPath();x.roundRect(a+6,b+6,T-12,T-12,13);x.clip();
+      if(q.s){if(im[q.id])x.drawImage(im[q.id],a+6,b+6,T-12,T-12)}else x.drawImage(sp,q.x*96,q.y*96,96,96,a+6,b+6,T-12,T-12);x.restore();x.fillStyle='#fff';x.font='800 16px Nunito,sans-serif';wrap(x,q.n,T+12).slice(0,3).forEach((t,k)=>x.fillText(t,a+T/2,b+T+13+k*17))});
+    x.textAlign='left';y+=h+6}
+  return c}
+window.renderTier=render;
+let dl=null;if(window.claude?.use){$('save').hidden=true;window.claude.use('downloads').then(v=>{dl=v;$('save').hidden=!v}).catch(()=>{})}
+$('save').onclick=async()=>{try{say('Armando la imagen...');const c=await render(),b=await new Promise((y,n)=>c.toBlob(v=>v?y(v):n()));
+  if(dl)await dl.save({filename:'tier-list-friv.png',data:b});else{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tier-list-friv.png';a.click()}say('Imagen lista.')}catch(e){say('No se descargó la imagen. Prueba otra vez o sácale captura al tablero.')}};
+const h=window.claude?.hot;h?.snapshot?.(()=>({q:$('q').value,nm:$('nm').value}));
+const go0=s=>{if(s?.q)$('q').value=s.q;if(s?.nm)$('nm').value=s.nm;draw()};draw();
+h?.ready?h.ready(go0):go0(h?.data);
+window.__chk=()=>({n:D.length,rows:NAMES.split('\n').map(l=>l.split('|').length).join(),bad:[...top].filter(n=>!idOf(n)),top:top.size});
+}
+</script></body></html>
